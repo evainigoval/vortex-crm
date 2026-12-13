@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "VORTEX | Run Club Intelligence",
-  description: "A fictional, read-only CRM project for a Madrid run club.",
+  title: "VORTEX CRM | Run Club Intelligence",
+  description: "Read-only CRM demo for a fictional Madrid run club. Synthetic data only.",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
 }>) {
   return (
     <html lang="en">
