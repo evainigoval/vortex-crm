@@ -54,3 +54,6 @@ export function Panel({ title, action, children }: { title: string; action?: Rea
 export function StatusTag({ children }: { children: ReactNode }) {
   return <span className="tag">{children}</span>;
 }
+import type { ReactNode } from "react";
+
+
