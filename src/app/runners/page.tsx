@@ -10,14 +10,16 @@ export default async function RunnersPage({ searchParams }: { searchParams: Prom
   const ageBand = value("age") || "";
   const requestedPage = Number(value("page") || 1);
   const page = Number.isFinite(requestedPage) ? Math.max(1, requestedPage) : 1;
-  const [contacts, lifecycle, consent] = await Promise.all([
+  const [contacts, lifecycle, consent, brandLinks] = await Promise.all([
     selectRows<Row>("contact", { select: "contact_id,first_name,last_name,email,email_norm,city,age,merged_into", merged_into: "is.null", order: "contact_id.asc", limit: "1000" }),
     selectRows<Row>("v_contact_lifecycle", { order: "contact_id.asc", limit: "1000" }),
     selectRows<Row>("v_current_consent", { channel: "eq.email", purpose: "eq.marketing_email", limit: "1000" }),
+    selectRows<Row>("brand_contact", { select: "contact_id", limit: "1000" }),
   ]);
   const metricById = new Map(lifecycle.rows.map((row) => [String(row.contact_id), row]));
   const consentById = new Map(consent.rows.map((row) => [String(row.contact_id), row.status]));
-  const all = contacts.rows.filter((row) => !String(row.email_norm || "").startsWith("brand.contact.")).map((person) => ({ ...person, ...(metricById.get(String(person.contact_id)) || {}) }));
+  const partnerContactIds = new Set(brandLinks.rows.map((row) => String(row.contact_id)));
+  const all = contacts.rows.filter((row) => !partnerContactIds.has(String(row.contact_id)) && !String(row.email_norm || row.email || "").startsWith("brand.contact.")).map((person) => ({ ...person, ...(metricById.get(String(person.contact_id)) || {}) }));
   const filtered = all.filter((runner) => {
     const textMatch = !q || [runner.contact_id, runner.first_name, runner.last_name, runner.email, runner.city, runner.lifecycle_stage].some((item) => String(item ?? "").toLowerCase().includes(q));
     const stageMatch = !stage || runner.lifecycle_stage === stage;
@@ -31,7 +33,7 @@ export default async function RunnersPage({ searchParams }: { searchParams: Prom
   const query = [q ? "q=" + encodeURIComponent(q) : "", stage ? "stage=" + encodeURIComponent(stage) : "", ageBand ? "age=" + encodeURIComponent(ageBand) : ""].filter(Boolean).join("&");
   return <AppShell>
     <PageHeading eyebrow="B2C · RUNNER RELATIONSHIP MANAGEMENT" title="The people behind the miles." description="Search the fictional VORTEX runner base, explore each person's CRM timeline, and filter by lifecycle or age cohort. Runner profiles use invented example.test addresses." />
-    <DataState error={contacts.error || lifecycle.error || consent.error} />
+    <DataState error={contacts.error || lifecycle.error || consent.error || brandLinks.error} />
     <div className="stats-grid stats-grid-three"><section className="stat-card"><span className="stat-label">RUNNER PROFILES</span><strong>{all.length}</strong><span className="stat-note">Partner contacts excluded</span></section><section className="stat-card"><span className="stat-label">RETURNING COMMUNITY</span><strong>{all.filter((r) => numberValue(r.confirmed_attendances) >= 3).length}</strong><span className="stat-note">Three or more confirmed runs</span></section><section className="stat-card"><span className="stat-label">CONSENTED EMAILS</span><strong>{all.filter((r) => consentById.get(String(r.contact_id)) === "granted").length}</strong><span className="stat-note">Current marketing permission</span></section></div>
     <Panel title={filtered.length + " runner profiles"}><form className="search-form" action="/runners">
       <input name="q" defaultValue={value("q") || ""} placeholder="Search name, email, city or CRM ID" aria-label="Search runners" />
