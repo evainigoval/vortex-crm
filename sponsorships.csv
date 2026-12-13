@@ -1,0 +1,17 @@
+sponsorship_id,brand_name,event_name,sponsorship_value_eur,status
+1,VORTEX Demo Brand 01,VORTEX Demo Event 05,500.00,confirmed
+2,VORTEX Demo Brand 02,VORTEX Demo Event 10,750.00,completed
+3,VORTEX Demo Brand 03,VORTEX Demo Event 15,1000.00,cancelled
+4,VORTEX Demo Brand 04,VORTEX Demo Event 20,250.00,proposed
+5,VORTEX Demo Brand 05,VORTEX Demo Event 25,500.00,confirmed
+6,VORTEX Demo Brand 06,VORTEX Demo Event 30,750.00,completed
+7,VORTEX Demo Brand 07,VORTEX Demo Event 35,1000.00,cancelled
+8,VORTEX Demo Brand 08,VORTEX Demo Event 40,250.00,proposed
+9,VORTEX Demo Brand 09,VORTEX Demo Event 05,500.00,confirmed
+10,VORTEX Demo Brand 10,VORTEX Demo Event 10,750.00,completed
+11,VORTEX Demo Brand 11,VORTEX Demo Event 15,1000.00,cancelled
+12,VORTEX Demo Brand 12,VORTEX Demo Event 20,250.00,proposed
+13,VORTEX Demo Brand 01,VORTEX Demo Event 25,500.00,confirmed
+14,VORTEX Demo Brand 02,VORTEX Demo Event 30,750.00,completed
+15,VORTEX Demo Brand 03,VORTEX Demo Event 35,1000.00,cancelled
+16,VORTEX Demo Brand 04,VORTEX Demo Event 40,250.00,proposed

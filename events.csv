@@ -1,0 +1,41 @@
+event_id,name,event_type,starts_at,location,published_at
+1,VORTEX Demo Event 01,free_run,2026-09-04T19:00:00Z,"Parque del Retiro, Madrid",2026-08-28T12:00:00Z
+2,VORTEX Demo Event 02,free_run,2026-09-06T09:00:00Z,"Madrid Rio, Madrid",2026-08-28T12:00:00Z
+3,VORTEX Demo Event 03,free_run,2026-09-11T19:00:00Z,"Casa de Campo, Madrid",2026-09-04T12:00:00Z
+4,VORTEX Demo Event 04,free_run,2026-09-13T09:00:00Z,"Parque del Oeste, Madrid",2026-09-04T12:00:00Z
+5,VORTEX Demo Event 05,paid_event,2026-09-18T19:00:00Z,"Parque del Retiro, Madrid",2026-09-11T12:00:00Z
+6,VORTEX Demo Event 06,free_run,2026-09-20T09:00:00Z,"Madrid Rio, Madrid",2026-09-11T12:00:00Z
+7,VORTEX Demo Event 07,free_run,2026-09-25T19:00:00Z,"Casa de Campo, Madrid",2026-09-18T12:00:00Z
+8,VORTEX Demo Event 08,free_run,2026-09-27T09:00:00Z,"Parque del Oeste, Madrid",2026-09-18T12:00:00Z
+9,VORTEX Demo Event 09,free_run,2026-10-02T19:00:00Z,"Parque del Retiro, Madrid",2026-09-25T12:00:00Z
+10,VORTEX Demo Event 10,paid_event,2026-10-04T09:00:00Z,"Madrid Rio, Madrid",2026-09-25T12:00:00Z
+11,VORTEX Demo Event 11,free_run,2026-10-09T19:00:00Z,"Casa de Campo, Madrid",2026-10-02T12:00:00Z
+12,VORTEX Demo Event 12,free_run,2026-10-11T09:00:00Z,"Parque del Oeste, Madrid",2026-10-02T12:00:00Z
+13,VORTEX Demo Event 13,free_run,2026-10-16T19:00:00Z,"Parque del Retiro, Madrid",2026-10-09T12:00:00Z
+14,VORTEX Demo Event 14,free_run,2026-10-18T09:00:00Z,"Madrid Rio, Madrid",2026-10-09T12:00:00Z
+15,VORTEX Demo Event 15,paid_event,2026-10-23T19:00:00Z,"Casa de Campo, Madrid",2026-10-16T12:00:00Z
+16,VORTEX Demo Event 16,free_run,2026-10-25T09:00:00Z,"Parque del Oeste, Madrid",2026-10-16T12:00:00Z
+17,VORTEX Demo Event 17,free_run,2026-10-30T19:00:00Z,"Parque del Retiro, Madrid",2026-10-23T12:00:00Z
+18,VORTEX Demo Event 18,free_run,2026-11-01T09:00:00Z,"Madrid Rio, Madrid",2026-10-23T12:00:00Z
+19,VORTEX Demo Event 19,free_run,2026-11-06T19:00:00Z,"Casa de Campo, Madrid",2026-10-30T12:00:00Z
+20,VORTEX Demo Event 20,paid_event,2026-11-08T09:00:00Z,"Parque del Oeste, Madrid",2026-10-30T12:00:00Z
+21,VORTEX Demo Event 21,free_run,2026-11-13T19:00:00Z,"Parque del Retiro, Madrid",2026-11-06T12:00:00Z
+22,VORTEX Demo Event 22,free_run,2026-11-15T09:00:00Z,"Madrid Rio, Madrid",2026-11-06T12:00:00Z
+23,VORTEX Demo Event 23,free_run,2026-11-20T19:00:00Z,"Casa de Campo, Madrid",2026-11-13T12:00:00Z
+24,VORTEX Demo Event 24,free_run,2026-11-22T09:00:00Z,"Parque del Oeste, Madrid",2026-11-13T12:00:00Z
+25,VORTEX Demo Event 25,paid_event,2026-11-27T19:00:00Z,"Parque del Retiro, Madrid",2026-11-20T12:00:00Z
+26,VORTEX Demo Event 26,free_run,2026-11-29T09:00:00Z,"Madrid Rio, Madrid",2026-11-20T12:00:00Z
+27,VORTEX Demo Event 27,free_run,2026-12-04T19:00:00Z,"Casa de Campo, Madrid",2026-11-27T12:00:00Z
+28,VORTEX Demo Event 28,free_run,2026-12-06T09:00:00Z,"Parque del Oeste, Madrid",2026-11-27T12:00:00Z
+29,VORTEX Demo Event 29,free_run,2026-12-11T19:00:00Z,"Parque del Retiro, Madrid",2026-12-04T12:00:00Z
+30,VORTEX Demo Event 30,paid_event,2026-12-13T09:00:00Z,"Madrid Rio, Madrid",2026-12-04T12:00:00Z
+31,VORTEX Demo Event 31,free_run,2026-12-18T19:00:00Z,"Casa de Campo, Madrid",2026-12-11T12:00:00Z
+32,VORTEX Demo Event 32,free_run,2026-12-20T09:00:00Z,"Parque del Oeste, Madrid",2026-12-11T12:00:00Z
+33,VORTEX Demo Event 33,free_run,2026-12-25T19:00:00Z,"Parque del Retiro, Madrid",2026-12-18T12:00:00Z
+34,VORTEX Demo Event 34,free_run,2026-12-27T09:00:00Z,"Madrid Rio, Madrid",2026-12-18T12:00:00Z
+35,VORTEX Demo Event 35,paid_event,2027-01-01T19:00:00Z,"Casa de Campo, Madrid",2026-12-25T12:00:00Z
+36,VORTEX Demo Event 36,free_run,2027-01-03T09:00:00Z,"Parque del Oeste, Madrid",2026-12-25T12:00:00Z
+37,VORTEX Demo Event 37,free_run,2027-01-08T19:00:00Z,"Parque del Retiro, Madrid",2027-01-01T12:00:00Z
+38,VORTEX Demo Event 38,free_run,2027-01-10T09:00:00Z,"Madrid Rio, Madrid",2027-01-01T12:00:00Z
+39,VORTEX Demo Event 39,free_run,2027-01-15T19:00:00Z,"Casa de Campo, Madrid",2027-01-08T12:00:00Z
+40,VORTEX Demo Event 40,paid_event,2027-01-17T09:00:00Z,"Parque del Oeste, Madrid",2027-01-08T12:00:00Z
