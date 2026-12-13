@@ -1,70 +1,47 @@
-const phases = [
-  { number: "01", name: "Data model", status: "In progress" },
-  { number: "02", name: "Source data", status: "Planned" },
-  { number: "03", name: "Identity resolution", status: "Planned" },
-  { number: "04", name: "CRM screens", status: "Planned" },
-];
+import { AppShell, DataState, PageHeading, Panel, StatCard, StatusTag } from "../components/app-shell";
+import { euro, numberValue, safeText, selectRows, shortDate } from "../lib/supabase-rest";
 
-export default function Home() {
+type MetricRow = Record<string, unknown>;
+
+export default async function OverviewPage() {
+  const [contacts, events, quality, brands] = await Promise.all([
+    selectRows<MetricRow>("v_contact_lifecycle", { order: "contact_id.desc", limit: "500" }),
+    selectRows<MetricRow>("v_event_attendance_summary", { order: "starts_at.desc", limit: "40" }),
+    selectRows<MetricRow>("v_quality_metrics"),
+    selectRows<MetricRow>("v_brand_sponsorship_value"),
+  ]);
+  const totalContacts = contacts.rows.length;
+  const attendance = events.rows.reduce((sum, row) => sum + numberValue(row.confirmed_attendees), 0);
+  const sponsorValue = brands.rows.reduce((sum, row) => sum + numberValue(row.confirmed_sponsorship_value_eur), 0);
+  const consent = quality.rows.find((row) => row.metric === "Current marketing consent");
+  const error = contacts.error || events.error || quality.error || brands.error;
+
   return (
-    <main className="min-h-screen px-6 py-8 sm:px-10 lg:px-16">
-      <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-7xl flex-col">
-        <header className="flex items-center justify-between border-b border-[var(--line)] pb-5">
-          <a className="wordmark" href="/" aria-label="VORTEX home">
-            VORTEX<span className="wordmark-dot">.</span>
-          </a>
-          <span className="top-label">RUN CLUB INTELLIGENCE</span>
-        </header>
-
-        <section className="grid flex-1 items-center gap-14 py-20 lg:grid-cols-[1.25fr_0.75fr]">
-          <div>
-            <p className="eyebrow"><span className="status-dot" /> PROJECT BUILD · 2026–27</p>
-            <h1 className="mt-8 max-w-3xl text-5xl font-semibold leading-[0.98] tracking-[-0.06em] sm:text-7xl">
-              One community.<br />
-              <span className="accent-text">One source of truth.</span>
-            </h1>
-            <p className="mt-8 max-w-xl text-lg leading-8 text-[var(--muted)]">
-              A CRM concept for a fictional Madrid run club, built in clear phases
-              with synthetic data and an auditable identity rule.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-3">
-              <span className="pill">FICTIONAL DATA ONLY</span>
-              <span className="pill">PUBLIC DEMO</span>
-              <span className="pill">READ-ONLY</span>
-            </div>
-          </div>
-
-          <aside className="phase-card" aria-label="Project phases">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="card-kicker">BUILD STATUS</p>
-                <h2 className="mt-2 text-2xl font-medium tracking-tight">The foundation</h2>
-              </div>
-              <span className="phase-count">01 / 04</span>
-            </div>
-            <ol className="mt-8 divide-y divide-[var(--line)]">
-              {phases.map((phase) => (
-                <li className="phase-row" key={phase.number}>
-                  <span className="phase-number">{phase.number}</span>
-                  <span className="phase-name">{phase.name}</span>
-                  <span className={phase.status === "In progress" ? "phase-state active" : "phase-state"}>
-                    {phase.status}
-                  </span>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-7 border-t border-[var(--line)] pt-5 text-sm leading-6 text-[var(--muted)]">
-              This public page is the project scaffold. CRM data and features will
-              appear only after each phase is implemented and checked.
-            </p>
-          </aside>
-        </section>
-
-        <footer className="flex flex-col gap-2 border-t border-[var(--line)] py-5 text-xs text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
-          <span>VORTEX CRM · INDIVIDUAL PROJECT</span>
-          <span>All people, events and organisations will be fictional.</span>
-        </footer>
+    <AppShell>
+      <PageHeading eyebrow="VORTEX / MADRID" title="One community. One source of truth." description="A read-only CRM for a fictional run club. Registrations, QR attendance and paid experiences resolve to one CRM-minted runner ID." />
+      <DataState error={error} />
+      <div className="stats-grid">
+        <StatCard label="ACTIVE CONTACTS" value={totalContacts.toLocaleString("en-GB")} note="Runners, prospects and brand contacts" />
+        <StatCard label="CONFIRMED ATTENDANCES" value={attendance.toLocaleString("en-GB")} note="One person counted once per event" />
+        <StatCard label="CURRENT EMAIL CONSENT" value={numberValue(consent?.numerator).toLocaleString("en-GB") + " / " + numberValue(consent?.denominator).toLocaleString("en-GB")} note="Latest purpose-specific decision" />
+        <StatCard label="SPONSORSHIP VALUE" value={euro(sponsorValue)} note="Confirmed and completed only" />
       </div>
-    </main>
+      <div className="two-column-grid">
+        <Panel title="Recent events" action={<a className="text-link" href="/events">All events -&gt;</a>}>
+          {events.rows.length ? (
+            <div className="table-wrap"><table><thead><tr><th>Event</th><th>Date</th><th>Type</th><th>Attended</th></tr></thead><tbody>
+              {events.rows.slice(0, 5).map((event) => (
+                <tr key={String(event.event_id)}><td><strong>{safeText(event.name)}</strong><small>{safeText(event.location)}</small></td><td>{shortDate(event.starts_at)}</td><td><StatusTag>{safeText(event.event_type)}</StatusTag></td><td>{numberValue(event.confirmed_attendees)}</td></tr>
+              ))}
+            </tbody></table></div>
+          ) : <DataState error={error} empty={!error} />}
+        </Panel>
+        <Panel title="The identity decision" action={<a className="text-link" href="/methodology">Read the rule -&gt;</a>}>
+          <p className="panel-copy">Email and phone help identify a person; neither is the primary key. VORTEX mints an immutable <code>contact_id</code> and records every source match for review.</p>
+          <div className="rule-steps"><span>01 - Exact email</span><span>02 - Phone when email is absent</span><span>03 - Shared phone, different email: flag</span><span>04 - Name + city: review, never merge</span><span>05 - No match: create a contact</span></div>
+        </Panel>
+      </div>
+      <Panel title="Project status"><div className="notice"><strong>Academic demo - synthetic data only</strong><p>All source rows are fictional. The public application is read-only and marketing audiences require current affirmative consent.</p></div></Panel>
+    </AppShell>
   );
 }
